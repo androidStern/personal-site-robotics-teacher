@@ -1,0 +1,216 @@
+/* =============================================================
+   Andrew Stern — Design System
+   Colors + Type tokens. Single source of truth.
+   Monospace minimalism with a blueprint nod.
+   ============================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+:root {
+  /* ---------- COLOR ------------------------------------------- */
+  /* Base palette — four semantic colors + two schematic overlays */
+  --paper:   #FDFCF8;                        /* warm near-white — background */
+  --ink:     #111111;                        /* near-black — body + headings */
+  --muted:   #8A8A86;                        /* captions, tags, metadata */
+  --accent:  #3D6B7A;                        /* blueprint teal — active, bullets, marks */
+  --rule:    #E6E4DD;                        /* hairlines — chip border, focus outline ONLY */
+  --trace:   rgba(61, 107, 122, 0.28);       /* schematic line strokes */
+  --node:    rgba(61, 107, 122, 0.55);       /* schematic junction dots */
+
+  /* Semantic role mapping (use these in components) */
+  --bg:         var(--paper);
+  --fg:         var(--ink);
+  --fg-muted:   var(--muted);
+  --fg-accent:  var(--accent);
+  --border:     var(--rule);
+  --focus:      var(--rule);
+
+  /* ---------- TYPE -------------------------------------------- */
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "Berkeley Mono", "Geist Mono",
+    "Commit Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: var(--font-mono);   /* there is no sans; mono carries everything */
+  --font-serif: var(--font-mono);  /* there is no serif either */
+
+  /* Mono-grid scale: 11 · 12 · 13 · 15 · 16 · 20 · 28 · 44 */
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-15: 15px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-28: 28px;
+  --fs-44: 44px;
+
+  /* Weights — 400 body, 500 emphasis, 700 headings. Skip 300/600. */
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-bold:    700;
+
+  /* Tracking presets */
+  --tr-tight:    -0.02em;   /* hero headline */
+  --tr-normal:   0;
+  --tr-label:    0.16em;    /* tags, metadata */
+  --tr-caps:     0.22em;    /* section headers, sidebar h3 */
+
+  /* Line heights */
+  --lh-tight:    1.15;      /* hero */
+  --lh-snug:     1.4;
+  --lh-normal:   1.55;      /* small copy */
+  --lh-body:     1.7;       /* body */
+
+  /* ---------- SPACING (8 px base) ----------------------------- */
+  --grid:        24px;
+  --sp-1:        8px;
+  --sp-2:        16px;
+  --sp-3:        24px;
+  --sp-4:        32px;
+  --sp-6:        48px;
+  --sp-8:        64px;
+  --sp-12:       96px;
+
+  /* Section rhythm */
+  --section-gap: 60px;
+  --sidebar-gap: 30px;
+
+  /* ---------- LAYOUT ------------------------------------------ */
+  --shell-max:   920px;     /* outer content width */
+  --sidebar-w:   280px;     /* fixed sidebar column */
+  --collapse:    780px;     /* single-column breakpoint */
+
+  /* No shadows. No radii (except pill 999px on chips/brand). */
+  --radius-pill: 999px;
+
+  /* ---------- MOTION ------------------------------------------ */
+  --ease:        cubic-bezier(.2, .8, .2, 1);
+  --dur-hover:   220ms;
+  --dur-color:   160ms;
+}
+
+/* =============================================================
+   Base reset + document defaults
+   ============================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-mono);
+  font-size: var(--fs-15);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  /* Engineered digits: tabular, slashed zero, stylistic sets, ligatures */
+  font-feature-settings: "ss01", "ss02", "calt", "zero", "tnum";
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =============================================================
+   Semantic type roles
+   ============================================================= */
+
+/* Hero headline */
+h1, .h1 {
+  font-size: clamp(28px, 5.2vw, 44px);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-tight);
+  margin: 0;
+  text-wrap: balance;
+  max-width: 680px;
+}
+
+/* Section header — UPPERCASE, wide tracking, 5×5 accent square before */
+h2, .h2 {
+  font-size: var(--fs-12);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tr-caps);
+  color: var(--fg);
+  margin: 0 0 var(--grid);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+h2::before, .h2::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Sidebar heading */
+h3, .h3 {
+  font-size: var(--fs-11);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tr-caps);
+  color: var(--accent);
+  margin: 0 0 var(--sp-1);
+}
+
+/* Body */
+p, .body {
+  font-size: var(--fs-15);
+  line-height: var(--lh-body);
+  margin: 0 0 calc(var(--grid) * 0.6);
+}
+.lede { font-size: var(--fs-16); }
+
+/* Small copy — sidebar, caption */
+.small {
+  font-size: var(--fs-13);
+  line-height: var(--lh-normal);
+  color: var(--fg-muted);
+}
+
+/* Tags / metadata — UPPERCASE tracked */
+.meta, .tag {
+  font-size: var(--fs-12);
+  color: var(--fg-muted);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+}
+.tag { font-size: var(--fs-11); letter-spacing: 0.18em; }
+
+/* Code / mono specimens — already mono */
+code, pre, kbd, samp { font-family: var(--font-mono); }
+
+/* Emphasis uses weight, not italics */
+strong, b { font-weight: var(--fw-medium); color: var(--fg); }
+em, i { font-style: normal; font-weight: var(--fw-medium); }
+
+/* =============================================================
+   Links — no color, underline draws in on hover
+   ============================================================= */
+a {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 1px;
+  transition: background-size var(--dur-hover) var(--ease),
+              color var(--dur-color) ease;
+}
+a:hover, a:focus { background-size: 100% 1px; outline: none; }
+a.accent, a:hover.accent, a:focus.accent { color: var(--accent); }
+
+/* Focus ring — only visible when keyboard-navigating */
+:focus-visible { outline: 1px solid var(--rule); outline-offset: 2px; }
+
+/* =============================================================
+   Reduced motion — kill loops and transitions
+   ============================================================= */
+@media (prefers-reduced-motion: reduce) {
+  a { transition: none; }
+  .cursor { animation: none !important; background: var(--ink); }
+}

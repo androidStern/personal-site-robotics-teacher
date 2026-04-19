@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Stern — Saint Paul, MN</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+html, body { overflow-x: hidden; }
+body { position: relative; }
+
+/* schematic traces sit behind everything, in the page gutters */
+svg.schematic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+svg.schematic path { fill: none; stroke: var(--trace); stroke-width: 1; }
+svg.schematic circle { fill: var(--node); }
+svg.schematic .dashed { stroke-dasharray: 2 4; }
+
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 40px 96px;
+}
+
+/* ================================================================
+   TOP STRIP
+   ================================================================ */
+.topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 20px;
+  margin-bottom: 56px;
+  position: relative;
+}
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background-image: radial-gradient(circle, var(--trace) 0.5px, transparent 0.6px);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+}
+.brand .dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+
+.tabs {
+  display: flex;
+  gap: 28px;
+  justify-self: center;
+}
+.tab { display: flex; flex-direction: column; gap: 4px; cursor: pointer; text-align: center; }
+.tab .label { font-size: 13px; font-weight: 500; }
+.tab .label::after { content: "."; color: var(--accent); }
+.tab .glyph {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+.tab[aria-current="true"] .label { color: var(--accent); }
+.tab[aria-current="true"] .glyph { color: var(--accent); }
+.tab:hover .glyph { color: var(--accent); }
+
+.topmeta {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================================================================
+   HERO — headshot + headline, no video
+   ================================================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 56px;
+  align-items: center;
+  margin-bottom: 96px;
+  position: relative;
+}
+
+.hero-portrait { position: relative; }
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: saturate(0.92) contrast(1.02);
+}
+.hero-portrait .tick {
+  position: absolute;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-portrait .tick.tl { top: -18px; left: 0; }
+.hero-portrait .tick.tr { top: -18px; right: 0; color: var(--accent); }
+.hero-portrait .tick.bl { bottom: -22px; left: 0; }
+.hero-portrait .tick.br { bottom: -22px; right: 0; }
+
+.hero-meta {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hero-meta .sep { color: var(--accent); }
+.cursor {
+  display: inline-block;
+  background: currentColor;
+  width: 0.55ch;
+  height: 1em;
+  vertical-align: -0.15em;
+  margin-left: 0.15ch;
+  animation: blink 1.05s steps(2, start) infinite;
+}
+@keyframes blink { to { background: transparent; } }
+
+.hero-headline {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 28px;
+  text-wrap: balance;
+  max-width: 620px;
+}
+.hero-headline .hl {
+  background: linear-gradient(transparent 62%, rgba(61,107,122,0.18) 62%, rgba(61,107,122,0.18) 92%, transparent 92%);
+  padding: 0 2px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0;
+}
+.hero-sub strong { color: var(--ink); font-weight: 500; }
+
+/* ================================================================
+   SECTION scaffold — gutter label + main + margin column
+   ================================================================ */
+section {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 220px;
+  gap: 32px;
+  margin-bottom: 104px;
+  position: relative;
+  scroll-margin-top: 40px;
+}
+section .glabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 6px;
+  position: sticky;
+  top: 24px;
+  align-self: start;
+}
+section .glabel .num {
+  display: block;
+  color: var(--accent);
+  font-weight: 400;
+  font-size: 10px;
+  margin-bottom: 6px;
+  letter-spacing: 0.3em;
+}
+section .main { grid-column: 2; }
+section .marg { grid-column: 3; font-size: 12px; color: var(--muted); letter-spacing: 0.02em; line-height: 1.6; }
+
+/* ================================================================
+   INTRO
+   ================================================================ */
+#intro .main p {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--ink);
+  max-width: 640px;
+  margin: 0;
+}
+
+/* ================================================================
+   ROBOT FEATURED PROJECT
+   ================================================================ */
+#robot .project-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+#robot .robot-head {
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0 0 28px;
+  max-width: 640px;
+  text-wrap: balance;
+}
+
+/* The course animation — SVG, looping, replaces the old hardware diagram */
+.course {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--paper);
+  margin: 0 0 20px;
+}
+.course-caption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 4px;
+  margin-bottom: 32px;
+}
+
+.robot-body {
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+.robot-body p { margin: 0 0 14px; }
+.pullquote {
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink);
+  font-weight: 500;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  margin: 20px 0;
+  max-width: 520px;
+}
+
+/* Full video — click to play */
+.fullvideo {
+  position: relative;
+  background: #0a0a0a;
+  margin-bottom: 12px;
+}
+.fullvideo .vid-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.fullvideo .vid-wrap img.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  display: block;
+}
+.fullvideo video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  z-index: 1;
+}
+.fullvideo .playbtn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(17,17,17,0.35);
+  color: var(--paper);
+  cursor: pointer;
+  z-index: 2;
+  transition: background 220ms ease;
+  border: 0;
+}
+.fullvideo .playbtn:hover { background: rgba(17,17,17,0.15); }
+.fullvideo .playbtn.hidden { display: none; }
+.fullvideo .playbtn .pb-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.fullvideo .playbtn .pb-glyph {
+  font-size: 24px;
+  letter-spacing: 0.1em;
+  color: var(--paper);
+}
+.fullvideo .playbtn .pb-text {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+.vidmeta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 6px;
+}
+
+/* ================================================================
+   BIO — single column, no second portrait
+   ================================================================ */
+.bio-head {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 24px;
+  max-width: 640px;
+  text-wrap: balance;
+}
+.bio-copy { max-width: 620px; }
+.bio-copy p { margin: 0 0 14px; }
+
+.cv {
+  margin-top: 32px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 540px;
+}
+.cv .row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  padding: 8px 0;
+}
+.cv .row + .row {
+  background-image: radial-gradient(circle, var(--trace) 0.5px, transparent 0.6px);
+  background-size: 4px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+}
+.cv .yr { color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+.cv .what { color: var(--ink); }
+.cv .what em {
+  color: var(--muted);
+  font-weight: 400;
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ================================================================
+   SELECTED WORK
+   ================================================================ */
+#work .work-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.work-item { display: grid; gap: 14px; }
+.work-item .label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.work-item h3 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-transform: none;
+  margin: 0;
+}
+.work-item .desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 420px;
+}
+.work-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 50%;
+  background: #0a0a0a;
+}
+
+/* Work sample: PLINK — click-to-open DAW demo */
+.dawvideo {
+  position: relative;
+  background: #0a0a0a;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+.dawvideo .poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  display: block;
+  z-index: 0;
+}
+.dawvideo .playbtn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(17, 17, 17, 0.35);
+  color: var(--paper);
+  z-index: 1;
+  transition: background 220ms ease;
+  pointer-events: none;
+}
+.dawvideo:hover .playbtn,
+.dawvideo:focus-visible .playbtn { background: rgba(17, 17, 17, 0.15); }
+.dawvideo .pb-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.dawvideo .pb-glyph { font-size: 22px; color: var(--paper); }
+.dawvideo .pb-text {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+/* Phone-sized preview modal for the DAW demo */
+.daw-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 10, 10, 0.92);
+  padding: 40px 20px;
+}
+.daw-modal[hidden] { display: none; }
+.daw-modal-bg {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.daw-modal-wrap {
+  position: relative;
+  height: min(calc(100vh - 100px), 820px);
+  aspect-ratio: 1180 / 2556;
+  max-width: calc(100vw - 40px);
+}
+.daw-modal video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  display: block;
+}
+.daw-modal-close {
+  position: absolute;
+  top: -36px;
+  right: 0;
+  background: transparent;
+  border: 0;
+  color: var(--paper);
+  cursor: pointer;
+  font: 700 11px var(--font-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+}
+.daw-modal-close:hover { color: var(--accent); }
+
+/* ================================================================
+   CONTACT
+   ================================================================ */
+#contact .main { padding: 20px 0 0; }
+#contact .big {
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 28px;
+  max-width: 820px;
+  text-wrap: balance;
+}
+#contact .lines {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 10px 24px;
+  font-size: 15px;
+  align-items: baseline;
+  max-width: 680px;
+}
+#contact .lines .k {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 4px;
+}
+#contact .lines .v { font-weight: 500; letter-spacing: 0; }
+#contact .commit {
+  margin-top: 36px;
+  padding: 20px 0 0;
+  max-width: 680px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-image: radial-gradient(circle, var(--trace) 0.5px, transparent 0.6px);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+}
+#contact .commit em { color: var(--muted); font-weight: 400; display: block; margin-top: 8px; font-size: 13px; }
+
+/* ================================================================
+   QUICK FACTS — inline strip between hero and intro
+   ================================================================ */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+  margin: 0 0 96px;
+  padding: 28px 0;
+  background-image:
+    radial-gradient(circle, var(--trace) 0.5px, transparent 0.6px),
+    radial-gradient(circle, var(--trace) 0.5px, transparent 0.6px);
+  background-size: 6px 1px, 6px 1px;
+  background-position: 0 0, 0 100%;
+  background-repeat: repeat-x, repeat-x;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.facts h3 {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+.facts .blk p { margin: 0; color: var(--ink); font-size: 13px; line-height: 1.5; }
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+.footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 40px 60px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+  border-top: 1px dashed var(--rule);
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 1080px) {
+  section { grid-template-columns: 120px minmax(0, 1fr); gap: 24px 28px; }
+  section .main { grid-column: 2; }
+  section .marg {
+    grid-column: 2;
+    margin-top: 20px;
+    padding-top: 18px;
+    background-image: radial-gradient(circle, var(--trace) 0.5px, transparent 0.6px);
+    background-size: 6px 1px;
+    background-repeat: repeat-x;
+    background-position: 0 0;
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 900px) {
+  .shell { padding: 24px 20px 80px; }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 72px;
+  }
+  .hero-portrait img { height: 420px; }
+  section { grid-template-columns: 1fr; gap: 16px; margin-bottom: 80px; }
+  section .glabel { position: static; padding-top: 0; }
+  section .marg { max-width: 100%; }
+  svg.schematic { display: none; }
+  #work .work-grid { grid-template-columns: 1fr; gap: 48px; }
+  .topbar { grid-template-columns: auto 1fr; row-gap: 14px; gap: 16px; }
+  .topmeta { grid-column: 1 / -1; justify-self: start; font-size: 10px; }
+  .tabs { grid-column: 1 / -1; justify-self: start; gap: 18px; flex-wrap: wrap; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-bottom: 64px; }
+}
+
+@media (max-width: 560px) {
+  .shell { padding: 20px 16px 64px; }
+  .hero-portrait img { height: 340px; }
+  .hero-headline { font-size: clamp(26px, 8vw, 34px); }
+  .facts { grid-template-columns: 1fr; gap: 20px; }
+  #contact .lines { grid-template-columns: 1fr; gap: 4px 0; }
+  #contact .lines .k { padding-top: 12px; }
+  .tabs { gap: 14px; }
+  .tab .label { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none !important; background: var(--ink); }
+  .course .moving { animation: none !important; }
+  a { transition: none; }
+}
+
+/* ================================================================
+   COURSE ANIMATION — robot driving the taped obstacle course
+   ================================================================ */
+.course .tape { stroke: #111; stroke-width: 6; fill: none; }
+.course .paper { fill: #FDFCF8; stroke: none; }
+.course .can { fill: #bfb9ad; stroke: #6b655a; stroke-width: 1; }
+.course .can-top { fill: #8a8580; }
+.course .tissue { fill: #c6d2e0; stroke: #6b7687; stroke-width: 1; }
+.course .redzone { fill: #d04a3f; opacity: 0.85; }
+.course .robotBody { fill: #f2eee2; stroke: #111; stroke-width: 1.2; }
+.course .robotWheel { fill: #111; }
+.course .robotHead { fill: #3d6b7a; }
+.course .sensorCone {
+  fill: rgba(61,107,122,0.16);
+  stroke: rgba(61,107,122,0.55);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.course .sensorLabel {
+  font: 500 10px var(--font-mono);
+  fill: var(--accent);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.course .annotation {
+  font: 500 9px var(--font-mono);
+  fill: var(--muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.course .fignum {
+  font: 700 9px var(--font-mono);
+  fill: var(--accent);
+  letter-spacing: 0.3em;
+}
+
+/* the moving robot — animated along the path.
+   base position (140, 350) baked into the keyframes because CSS transform
+   on an SVG <g> replaces the transform attribute in most browsers. */
+.course .robot {
+  animation: robotRun 18s linear infinite;
+}
+.course .sensor-pulse {
+  animation: sensorPulse 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes sensorPulse {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 0.8; }
+}
+/* robot drives the U-shape: up the left, right across the top (pausing at a can),
+   down the right into the red turnaround, back across the bottom, home. */
+@keyframes robotRun {
+  0%   { transform: translate(140px, 350px) rotate(0deg); }
+  4%   { transform: translate(140px, 330px) rotate(0deg); }
+  12%  { transform: translate(140px, 150px) rotate(0deg); }
+  /* top-left corner — turn right */
+  14%  { transform: translate(140px, 100px) rotate(90deg); }
+  /* pause before a can */
+  20%  { transform: translate(210px, 100px) rotate(90deg); }
+  26%  { transform: translate(210px, 100px) rotate(90deg); }
+  /* past the first can */
+  32%  { transform: translate(280px, 100px) rotate(90deg); }
+  /* continue east */
+  44%  { transform: translate(580px, 100px) rotate(90deg); }
+  /* top-right corner — turn down */
+  46%  { transform: translate(660px, 100px) rotate(180deg); }
+  54%  { transform: translate(660px, 300px) rotate(180deg); }
+  /* red-zone turnaround pause */
+  56%  { transform: translate(660px, 350px) rotate(180deg); }
+  62%  { transform: translate(660px, 350px) rotate(270deg); }
+  /* back west across the bottom, pausing at the mid can */
+  74%  { transform: translate(400px, 350px) rotate(270deg); }
+  78%  { transform: translate(400px, 350px) rotate(270deg); }
+  88%  { transform: translate(160px, 350px) rotate(270deg); }
+  /* home, rotate back to start heading */
+  94%  { transform: translate(140px, 350px) rotate(360deg); }
+  100% { transform: translate(140px, 350px) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<svg class="schematic" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M 40 180 L 40 420 L 110 420 L 110 560"/>
+  <circle cx="40" cy="180" r="2.5"/>
+  <circle cx="40" cy="420" r="2.5"/>
+  <circle cx="110" cy="420" r="2.5"/>
+  <circle cx="110" cy="560" r="2.5"/>
+  <path d="M 60 720 L 60 960 L 160 960" class="dashed"/>
+  <circle cx="60" cy="720" r="2.5"/>
+  <circle cx="160" cy="960" r="2.5"/>
+  <path d="M 30 1180 L 30 1380 L 140 1380 L 140 1520"/>
+  <circle cx="30" cy="1180" r="2.5"/>
+  <circle cx="140" cy="1520" r="2.5"/>
+  <path d="M 50 1780 L 50 2050 L 180 2050" class="dashed"/>
+  <circle cx="50" cy="1780" r="2.5"/>
+  <circle cx="180" cy="2050" r="2.5"/>
+  <path d="M 20 2280 L 20 2540 L 120 2540"/>
+  <circle cx="20" cy="2280" r="2.5"/>
+  <circle cx="120" cy="2540" r="2.5"/>
+</svg>
+
+<div class="shell">
+
+  <!-- ============================================================
+       TOP STRIP
+       ============================================================ -->
+  <nav class="topbar" aria-label="Primary">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      A.STERN
+    </div>
+    <div class="tabs">
+      <a href="#robot" class="tab" data-tab="robot" aria-current="true">
+        <span class="label">Teach</span>
+        <span class="glyph">▰▰▰</span>
+      </a>
+      <a href="#bio" class="tab" data-tab="bio">
+        <span class="label">About</span>
+        <span class="glyph">▰▰·</span>
+      </a>
+      <a href="#work" class="tab" data-tab="work">
+        <span class="label">Build</span>
+        <span class="glyph">▰··</span>
+      </a>
+      <a href="#contact" class="tab" data-tab="contact">
+        <span class="label">Contact</span>
+        <span class="glyph">▰··</span>
+      </a>
+    </div>
+    <div class="topmeta"><span id="localtime">--:-- CT</span></div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <header class="hero" id="top">
+    <figure class="hero-portrait">
+      <span class="tick tl">Andrew M. Stern</span>
+      <span class="tick tr">Saint Paul, MN</span>
+      <img src="assets/andrew-headshot.jpg"
+           alt="Photo of Andrew Stern smiling outdoors, wearing a grey cardigan over a dark t-shirt, sunlight and blurred greenery behind him."
+           loading="eager">
+      <span class="tick bl">April 2026</span>
+      <span class="tick br">(949) 525-6034</span>
+    </figure>
+
+    <div class="hero-right">
+      <div class="hero-meta">
+        <span>Andrew Stern</span>
+        <span class="sep">·</span>
+        <span>Saint Paul, MN</span>
+        <span class="cursor" aria-hidden="true"></span>
+      </div>
+
+      <h1 class="hero-headline">
+        I built a Lego robot that drives itself through an <span class="hl">obstacle course.</span>
+      </h1>
+
+      <p class="hero-sub">
+        <strong>Tuesdays 2:20–3:20, Jan–Jun.</strong> Background-check ready.
+      </p>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       QUICK FACTS
+       ============================================================ -->
+  <aside class="facts" aria-label="At a glance">
+    <div class="blk">
+      <h3>Now</h3>
+      <p>Saint Paul. Finishing an M.S. in CS. Building instruments, apps, and small robots.</p>
+    </div>
+    <div class="blk">
+      <h3>Want</h3>
+      <p>The Tuesday Lego Robotics class at the Van Dyke St site. All 16 weeks.</p>
+    </div>
+    <div class="blk">
+      <h3>Taught before</h3>
+      <p>Guitar lessons to kids, USC years. Junior Lifeguards of California counselor, summers.</p>
+    </div>
+    <div class="blk">
+      <h3>Reach me</h3>
+      <p>andrew.martin.stern@gmail.com<br>(949) 525-6034</p>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       COVER-LETTER INTRO
+       ============================================================ -->
+  <section id="intro">
+    <div class="glabel"><span class="num">§ 01</span>Intro</div>
+    <div class="main">
+      <p>
+        Hi — I'm Andrew, a software engineer in Saint&nbsp;Paul who'd love to teach the Tuesday
+        Lego Robotics class at the Van&nbsp;Dyke&nbsp;St site. What's below is the short version
+        of why I think I'd be a good fit.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ROBOT PROJECT (featured) — course animation + full video
+       ============================================================ -->
+  <section id="robot">
+    <div class="glabel"><span class="num">§ 02</span>Featured</div>
+    <div class="main">
+      <div class="project-label">Grad-school project · 2018</div>
+      <h2 class="robot-head">A Lego robot that drives itself through an obstacle course.</h2>
+
+      <!-- SVG animation of the robot actually driving the course.
+           Top-down, matches the photo in robot-still.jpg:
+           U-shaped tape line with soup cans as obstacles,
+           red turnaround at the far end. -->
+      <svg class="course" viewBox="0 0 800 450" role="img"
+           aria-label="Top-down diagram of a homemade obstacle course made of black tape on white paper, with soup cans and a tissue box as obstacles, and a red turnaround zone. A small Lego robot drives around the loop.">
+
+        <!-- paper base -->
+        <rect class="paper" x="60" y="40" width="680" height="370"/>
+
+        <!-- U-shaped tape path: up the left, across the top, down the right.
+             Drawn as three straight segments that join. -->
+        <g class="tape">
+          <!-- bottom bar (connects the two verticals) -->
+          <line x1="140" y1="350" x2="660" y2="350"/>
+          <!-- left vertical -->
+          <line x1="140" y1="100" x2="140" y2="350"/>
+          <!-- top bar -->
+          <line x1="140" y1="100" x2="660" y2="100"/>
+          <!-- right vertical (into the red zone) -->
+          <line x1="660" y1="100" x2="660" y2="350"/>
+        </g>
+
+        <!-- obstacles -->
+        <!-- soup can 1 — on top bar -->
+        <g transform="translate(240, 100)">
+          <ellipse class="can" cx="0" cy="0" rx="18" ry="8"/>
+          <rect class="can" x="-18" y="-14" width="36" height="14"/>
+          <ellipse class="can-top" cx="0" cy="-14" rx="18" ry="6"/>
+        </g>
+        <!-- soup can 2 — on top bar -->
+        <g transform="translate(480, 100)">
+          <ellipse class="can" cx="0" cy="0" rx="18" ry="8"/>
+          <rect class="can" x="-18" y="-14" width="36" height="14"/>
+          <ellipse class="can-top" cx="0" cy="-14" rx="18" ry="6"/>
+        </g>
+        <!-- tissue box — top-left corner, outside the line -->
+        <g transform="translate(175, 70)">
+          <rect class="tissue" x="-22" y="-14" width="44" height="28"/>
+          <ellipse class="can-top" cx="0" cy="-10" rx="10" ry="3"/>
+        </g>
+        <!-- soup can 3 — on bottom bar mid -->
+        <g transform="translate(360, 350)">
+          <ellipse class="can" cx="0" cy="0" rx="18" ry="8"/>
+          <rect class="can" x="-18" y="-14" width="36" height="14"/>
+          <ellipse class="can-top" cx="0" cy="-14" rx="18" ry="6"/>
+        </g>
+
+        <!-- red turnaround zone at the far end (top-right) -->
+        <rect class="redzone" x="690" y="80" width="40" height="44"/>
+        <rect class="redzone" x="690" y="326" width="40" height="44"/>
+
+        <!-- robot — starting position baked into the @keyframes. -->
+        <g class="robot">
+          <!-- sensor cone — points "forward" (up in local coords) -->
+          <g class="sensor-pulse">
+            <path class="sensorCone" d="M -14 -8 L -28 -50 L 28 -50 L 14 -8 Z"/>
+          </g>
+          <!-- chassis -->
+          <rect class="robotBody" x="-18" y="-16" width="36" height="32"/>
+          <!-- wheels -->
+          <rect class="robotWheel" x="-22" y="-12" width="6" height="10"/>
+          <rect class="robotWheel" x="-22"  y="2"  width="6" height="10"/>
+          <rect class="robotWheel" x="16"  y="-12" width="6" height="10"/>
+          <rect class="robotWheel" x="16"  y="2"  width="6" height="10"/>
+          <!-- EV3 brick -->
+          <rect class="robotHead" x="-10" y="-10" width="20" height="14"/>
+          <!-- "screen" -->
+          <rect fill="#FDFCF8" opacity="0.7" x="-7" y="-8" width="14" height="5"/>
+        </g>
+
+        <!-- callouts — kept inside the 800×450 viewBox -->
+        <g>
+          <!-- sensor label: arrow points east into the tape line; text sits to the right. -->
+          <line x1="160" y1="230" x2="260" y2="230"
+                stroke="rgba(61,107,122,0.55)" stroke-width="1" stroke-dasharray="2 3"/>
+          <text x="266" y="227" class="sensorLabel">◀── Ultrasonic</text>
+          <text x="266" y="241" class="annotation">sees the can</text>
+
+          <!-- red-zone label: arrow points east from the bottom red zone into empty space. -->
+          <line x1="656" y1="370" x2="580" y2="405"
+                stroke="rgba(61,107,122,0.55)" stroke-width="1" stroke-dasharray="2 3"/>
+          <text x="575" y="412" text-anchor="end" class="annotation">Red zone ─ turnaround</text>
+
+          <!-- figure caption -->
+          <text x="60" y="30" class="fignum">FIG. 01 · THE COURSE</text>
+          <text x="60" y="434" class="annotation">Black tape · soup cans · tissue box · red-tape turnaround</text>
+        </g>
+      </svg>
+
+      <div class="course-caption">
+        <span>The course, animated. Kitchen floor, April 2018.</span>
+        <span>Loops</span>
+      </div>
+
+      <div class="robot-body">
+        <p>
+          For a grad-school project I built a Lego Mindstorms EV3 robot that follows a line of
+          black electrical tape around a homemade course. A downward-facing color sensor reads
+          the contrast between the black tape and the white paper, and a PID controller uses
+          that signal to steer — proportional to how far off-line it is, integrated over time,
+          and damped against overshoot. An ultrasonic sensor up front watches for obstacles
+          (cans, bottles) and tells it when to stop, nudge around, and resume the line. It
+          reaches the end, spins around, and drives back. The video below is three minutes of
+          it working — sometimes clumsily — on my kitchen floor.
+        </p>
+        <p class="pullquote">
+          It's still my favorite thing I've built, because you watch it succeed in real life,
+          not on a screen.
+        </p>
+      </div>
+
+      <!-- Full run — click to play -->
+      <div class="fullvideo">
+        <div class="vid-wrap">
+          <img class="poster" src="assets/robot-still.jpg"
+               alt="A top-down view of the homemade obstacle course: black electrical tape on white paper, soup cans and a tissue box as obstacles, red tape marking the turnaround, and the Lego Mindstorms robot on the tape line."
+               loading="lazy">
+          <video id="demoVideo"
+                 controls
+                 preload="metadata"
+                 playsinline
+                 poster="assets/robot-still.jpg"
+                 aria-label="Three-minute video of a Lego EV3 robot autonomously navigating a taped-off obstacle course with cans and bottles, reaching the far end and turning around to drive back.">
+            <source src="assets/robot-demo.mp4" type="video/mp4">
+          </video>
+          <button class="playbtn" id="demoPlay" aria-label="Play the full video, three minutes">
+            <span class="pb-inner">
+              <span class="pb-glyph">▶</span>
+              <span class="pb-text">Play · 3 min · headphones optional</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="vidmeta">
+        <span>Full run · no edits</span>
+        <span id="demoTime">03:04</span>
+      </div>
+
+    </div>
+    <aside class="marg">
+      ◀── ultrasonic sensor<br>
+      detects the can before it hits.
+    </aside>
+  </section>
+
+  <!-- ============================================================
+       BIO — one headshot, done. Copy is verbatim.
+       ============================================================ -->
+  <section id="bio">
+    <div class="glabel"><span class="num">§ 03</span>About</div>
+    <div class="main">
+      <h2 class="bio-head">About me.</h2>
+
+      <div class="bio-copy">
+        <p>
+          I'm a software engineer with a decade of experience, mostly building music software
+          for musicians. Before that I studied jazz guitar at USC and spent a lot of time
+          teaching — guitar lessons to kids during college, and before that, a couple of summers
+          as a Junior Lifeguards of California camp counselor back home in Orange County.
+        </p>
+        <p>
+          These days I live in Saint&nbsp;Paul, I'm finishing a master's in computer science, and
+          I'm making instruments, apps, and the occasional small robot. I'm looking to add
+          something local and in-person to my weeks — a Tuesday afternoon with a room full of
+          3rd- to 5th-graders and a pile of Lego pieces sounds really good.
+        </p>
+        <p>
+          I'm reliable, I can commit to the full Jan–Jun schedule, and I'm comfortable in front
+          of a group. I can also take a curriculum and a lesson plan and actually follow them,
+          which I gather is half the job.
+        </p>
+      </div>
+
+      <div class="cv">
+        <div class="row"><span class="yr">2008–12</span><span class="what">B.A. Studio/Jazz Guitar<em>USC · Los Angeles</em></span></div>
+        <div class="row"><span class="yr">~2010</span><span class="what">Guitar teacher, kids<em>Private lessons, USC years</em></span></div>
+        <div class="row"><span class="yr">Earlier</span><span class="what">Camp counselor<em>Junior Lifeguards of California</em></span></div>
+        <div class="row"><span class="yr">2014–24</span><span class="what">Engineer → Engineering Manager<em>Gobbler · music software</em></span></div>
+        <div class="row"><span class="yr">2024–</span><span class="what">M.S. Computer Science, in progress<em>University of Illinois Springfield</em></span></div>
+        <div class="row"><span class="yr">2026</span><span class="what">Saint Paul<em>Cathedral Hill</em></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SELECTED WORK
+       ============================================================ -->
+  <section id="work">
+    <div class="glabel"><span class="num">§ 04</span>Selected work</div>
+    <div class="main">
+      <div class="work-grid">
+        <article class="work-item">
+          <img src="assets/cosimo-synth.png"
+               alt="Screenshot of Cosimo Synth — a dark-themed software synthesizer showing a wavetable oscillator, a filter response curve, distortion and chorus modules, an MSEG envelope editor, and a modulation matrix.">
+          <div class="label">Current project</div>
+          <h3>Cosimo Synth</h3>
+          <p class="desc">
+            A synthesizer I'm building from scratch — you press a key, it makes a sound,
+            you turn a knob, it makes a different sound. Runs on a laptop and, soon, a phone.
+          </p>
+        </article>
+
+        <article class="work-item">
+          <button class="dawvideo" type="button" id="dawOpen"
+                  aria-label="Watch the PLINK demo — opens a phone-sized preview">
+            <img class="poster" src="assets/daw-poster.jpg"
+                 alt="Screenshot of PLINK — an iOS music DAW showing a dark grid sequencer with green and cyan note blocks."
+                 loading="lazy">
+            <span class="playbtn">
+              <span class="pb-inner">
+                <span class="pb-glyph">▶</span>
+                <span class="pb-text">Play · PLINK demo</span>
+              </span>
+            </span>
+          </button>
+          <div class="label">Current project</div>
+          <h3>PLINK — iOS music DAW</h3>
+          <p class="desc">
+            A multi-track sequencer for iPhone. Tap out a pattern; long-press a note
+            and a radial menu pops up to shift it, swap its pitch, or stack it. The
+            music tool I always wanted in my pocket.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+       ============================================================ -->
+  <section id="contact">
+    <div class="glabel"><span class="num">§ 05</span>Get in touch</div>
+    <div class="main">
+      <p class="big">
+        I'm Andrew. I'm in Saint&nbsp;Paul.
+      </p>
+
+      <div class="lines">
+        <div class="k">Email</div>
+        <div class="v"><a href="mailto:andrew.martin.stern@gmail.com" class="accent">andrew.martin.stern@gmail.com</a></div>
+        <div class="k">Phone</div>
+        <div class="v"><a href="tel:+19495256034" class="accent">(949) 525-6034</a></div>
+      </div>
+
+      <p class="commit">
+        I can commit to the full Jan–Jun schedule, including all 16 Tuesdays. Happy to provide
+        references. Background-check ready.
+        <em>Thanks for reading.</em>
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <span>Made by Andrew · April 2026</span>
+  <span>No analytics · No cookies · No tracking</span>
+</footer>
+
+<!-- Phone-sized preview for the PLINK demo video -->
+<div class="daw-modal" id="dawModal" hidden role="dialog" aria-modal="true" aria-label="PLINK demo video">
+  <button class="daw-modal-bg" type="button" id="dawModalBg" aria-label="Close"></button>
+  <div class="daw-modal-wrap">
+    <button class="daw-modal-close" type="button" id="dawModalClose">× Close</button>
+    <video id="dawModalVideo" controls playsinline preload="metadata"
+           aria-label="PLINK iOS music DAW demo video">
+      <source src="assets/daw-demo.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<script>
+/* Local time — Saint Paul (America/Chicago) */
+function updateTime() {
+  try {
+    const t = new Date().toLocaleTimeString('en-US', {
+      timeZone: 'America/Chicago',
+      hour: '2-digit', minute: '2-digit', hour12: false
+    });
+    const el = document.getElementById('localtime');
+    if (el) el.textContent = t + ' CT';
+  } catch (e) {}
+}
+updateTime();
+setInterval(updateTime, 30000);
+
+/* Click-to-play for the full video */
+const demoVideo = document.getElementById('demoVideo');
+const demoPlay  = document.getElementById('demoPlay');
+const demoTime  = document.getElementById('demoTime');
+
+if (demoPlay && demoVideo) {
+  demoPlay.addEventListener('click', () => {
+    demoPlay.classList.add('hidden');
+    demoVideo.play().catch(()=>{});
+  });
+  demoVideo.addEventListener('play',  () => demoPlay.classList.add('hidden'));
+  demoVideo.addEventListener('ended', () => demoPlay.classList.remove('hidden'));
+
+  const fmt = s => {
+    if (!isFinite(s)) return '--:--';
+    const m = Math.floor(s / 60);
+    const ss = Math.floor(s % 60).toString().padStart(2, '0');
+    return `${m.toString().padStart(2,'0')}:${ss}`;
+  };
+  demoVideo.addEventListener('loadedmetadata', () => {
+    if (demoTime) demoTime.textContent = fmt(demoVideo.duration);
+  });
+  demoVideo.addEventListener('timeupdate', () => {
+    if (demoTime) {
+      const remaining = demoVideo.duration - demoVideo.currentTime;
+      demoTime.textContent = `-${fmt(remaining)}`;
+    }
+  });
+}
+
+/* Scrollspy for the top tabs */
+const sections = ['robot', 'bio', 'work', 'contact'];
+const tabLinks = document.querySelectorAll('.tab');
+function setActive(id) {
+  tabLinks.forEach(t => {
+    if (t.dataset.tab === id) t.setAttribute('aria-current', 'true');
+    else t.removeAttribute('aria-current');
+  });
+}
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+}, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) io.observe(el);
+});
+
+/* DAW demo — click thumbnail to open a phone-sized preview */
+const dawOpen        = document.getElementById('dawOpen');
+const dawModal       = document.getElementById('dawModal');
+const dawModalVideo  = document.getElementById('dawModalVideo');
+const dawModalClose  = document.getElementById('dawModalClose');
+const dawModalBg     = document.getElementById('dawModalBg');
+
+function openDawModal() {
+  if (!dawModal) return;
+  dawModal.hidden = false;
+  dawModalVideo.currentTime = 0;
+  dawModalVideo.play().catch(() => {});
+}
+function closeDawModal() {
+  if (!dawModal) return;
+  dawModalVideo.pause();
+  dawModal.hidden = true;
+}
+
+if (dawOpen)       dawOpen.addEventListener('click', openDawModal);
+if (dawModalClose) dawModalClose.addEventListener('click', closeDawModal);
+if (dawModalBg)    dawModalBg.addEventListener('click', closeDawModal);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && dawModal && !dawModal.hidden) closeDawModal();
+});
+
+/* Smooth-scroll on tab click */
+tabLinks.forEach(t => {
+  t.addEventListener('click', (e) => {
+    const href = t.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
